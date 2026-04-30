@@ -18,37 +18,31 @@
 <main>
     <div class="container px-4 py-5">
         <h1 class="pb-2 border-bottom">Lista de Libros</h1>
-        <div class="d-flex mt-3 mb-4">
-            <a class="btn btn-primary" th:href="@{'/libros/nuevo'}">Nuevo Libro</a>
-        </div>
-        <div class="alert alert-primary" role="alert" th:if="${msg != null}" th:text="${msg}">
-            A simple primary alert—check it out!
-        </div>
-        <table class="table table-sm">
-            <tr>
-                <th>#</th>
-                <th>Título</th>
-                <th>Autor</th>
-                <th>Categoría</th>
-                <th>Páginas</th>
-                <th>Disponibles</th>
-                <th></th>
-                            <th></th>
-            </tr>
-            <tr th:each="lib, info : ${listaLibros}">
-                <td th:text="${info.index +1}"></td>
-                <td th:text="${lib.titulo}"></td>
-                <td th:text="${lib.autor.nombre}"></td>
-                <td th:text="${lib.categoria.nombre}"></td>
-                <td th:text="${lib.paginas}"></td>
-                <td th:text="${lib.cantidaddisponible}"></td>
-                <td><a class="btn btn-primary"
-                       th:href="@{'/libros/editar' + '?id=' + ${lib.id}}">Editar</a></td>
-                <td><a class="btn btn-primary"
-                       th:href="@{'/libros/eliminar' + '?id=' + ${lib.id}}">Eliminar</a></td>
 
-            </tr>
-        </table>
+        <div class="row my-4">
+            <div class="col-md-6">
+                <form th:action="@{'/libros/lista'}" method="get" class="d-flex gap-2">
+                    <select name="idCategoria" class="form-select">
+                        <option value="">Todas las categorías</option>
+                        <option th:each="cat : ${listaCategorias}"
+                                th:value="${cat.id}"
+                                th:text="${cat.nombre}"
+                                th:selected="${cat.id == idCatSeleccionada}"></option>
+                    </select>
+                    <button class="btn btn-secondary" type="submit">Filtrar</button>
+                </form>
+            </div>
+            <div class="col-md-6 text-end">
+                <a class="btn btn-primary" th:href="@{'/libros/nuevo'}">Nuevo Libro</a>
+            </div>
+        </div>
+
+
+        <div th:replace="fragments/tablaGeneral(${listaLibros},
+        ${'#','Título','Autor','Categoría','Páginas','Disponibles','',''},
+        'libro')">
+        </div>
+
     </div>
 </main>
 

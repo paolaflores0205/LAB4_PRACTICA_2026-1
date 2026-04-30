@@ -1,0 +1,56 @@
+
+<table th:fragment="tablaGenerica(datos, encabezados, tipo)" class="table table-sm" >
+
+  <thead class="table-dark">
+    <tr>
+      <th th:each="encabezado : ${encabezados}" th:text="${encabezado}"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+      <!-- ========== FILAS PARA USUARIOS ========== -->
+      <tr th:if="${tipo=='libro'}" th:each="lib, info : ${datos}">
+        <td th:text="${info.index +1}"></td>
+        <td th:text="${lib.titulo}"></td>
+        <td th:text="${lib.autor.nombre}"></td>
+        <td th:text="${lib.categoria.nombre}"></td>
+        <td th:text="${lib.paginas}"></td>
+        <td th:text="${lib.cantidaddisponible}"></td>
+        <td><a class="btn btn-primary"
+               th:href="@{'/libros/editar' + '?id=' + ${lib.id}}">Editar</a></td>
+        <td><a class="btn btn-primary"
+               th:href="@{'/libros/eliminar' + '?id=' + ${lib.id}}">Eliminar</a></td>
+
+      </tr>
+      <!-- BOTONES ESPECÍFICOS PARA USUARIOS -->
+      <tr th:if="${tipo=='usuario'}" th:each="usr, info : ${datos}">
+        <td th:text="${info.index +1}"></td>
+        <td th:text="${usr.nombre + ' '+usr.apellido}"></td>
+        <td th:text="${usr.correo}"></td>
+        <td th:text="${usr.carnetId}"></td>
+        <td>
+                <span class="badge"
+                      th:classappend="${usr.estado == 'activo' ? 'bg-success' : 'bg-danger'}"
+                      th:text="${usr.estado}"></span>
+        </td>
+        <td th:text="${usr.prestamos?.size() ?: 0}"></td>
+        <td><a class="btn btn-primary"
+               th:href="@{'/usuarios/editar' + '?id=' + ${usr.id}}">Editar</a></td>
+        <td><a class="btn btn-primary"
+               th:href="@{'/usuarios/eliminar' + '?id=' + ${usr.id}}">Eliminar</a></td>
+
+      </tr>
+
+      <!-- ========== FILA: SIN DATOS ========== -->
+      <tr th:if="${datos.isEmpty()}">
+        <td th:attr="colspan=${encabezados.size()}" class="text-center text-muted py-4">
+          No hay datos disponibles
+        </td>
+      </tr>
+
+
+
+
+
+  </tbody>
+</table>
